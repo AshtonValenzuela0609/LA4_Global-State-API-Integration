@@ -1,30 +1,17 @@
-import { useCrypto } from '../context/CryptoContext';
+// src/pages/Home.jsx
 import { useFetchCrypto } from '../hooks/useFetchCrypto';
 import MarketChart from '../components/MarketChart';
-const Home = () => {
-  const { loading, error } = useFetchCrypto();
-  const searchRef = useRef();
-  const [search, setSearch] = useState('');
 
-  useEffect(() => {
-    searchRef.current.focus();
-  }, []);
+export default function Home() {
+  const { loading, error } = useFetchCrypto();
+
+  if (loading) return <h2 className="text-white">Scanning Blockchain...</h2>;
+  if (error) return <h2 className="text-red-500">{error}</h2>;
 
   return (
     <div className="p-5">
-      <input
-        ref={searchRef}
-        type="text"
-        placeholder="Search coin..."
-        value={search}
-        onChange={e => setSearch(e.target.value)}
-        className="p-2 rounded border border-gray-400 mb-4 w-full"
-      />
-      {loading && <p className="text-white">Scanning Blockchain...</p>}
-      {error && <p className="text-red-500">{error}</p>}
+      <h1 className="text-white text-2xl font-bold">Crypto Market</h1>
       <MarketChart />
     </div>
   );
-};
-
-export default Home;
+}

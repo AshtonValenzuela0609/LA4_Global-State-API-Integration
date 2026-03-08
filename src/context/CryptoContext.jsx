@@ -1,3 +1,4 @@
+// src/context/CryptoContext.jsx
 import { createContext, useState, useContext } from 'react';
 
 const CryptoContext = createContext();
