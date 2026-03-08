@@ -1,11 +1,10 @@
-// src/context/CryptoContext.jsx
-import { createContext, useState, useContext } from 'react';
+import { createContext, useState, useContext } from "react";
 
 const CryptoContext = createContext();
 
 export const CryptoProvider = ({ children }) => {
   const [coins, setCoins] = useState([]);
-  const [currency, setCurrency] = useState('USD');
+  const [currency, setCurrency] = useState("USD");
 
   return (
     <CryptoContext.Provider value={{ coins, setCoins, currency, setCurrency }}>
