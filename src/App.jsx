@@ -1,8 +1,8 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { CryptoProvider } from "./context/CryptoContext";
-import Navbar from "./components/Navbar";
-import Home from "./pages/Home";
-import Analysis from "./pages/Analysis";
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { CryptoProvider } from './context/CryptoContext';
+import Navbar from './components/Navbar';
+import Home from './pages/Home';
+import Analysis from './pages/Analysis';
 
 function App() {
   return (
